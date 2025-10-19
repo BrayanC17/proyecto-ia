@@ -1,4 +1,10 @@
+// main.scss
+
 @import 'variables';
+
+// ----------------------------------------------------
+// BODY y Contenedor General de la Aplicación (3 Columnas HORIZONTALES)
+// ----------------------------------------------------
 
 body {
     font-family: 'Arial', sans-serif;
@@ -9,63 +15,167 @@ body {
     align-items: center;
     min-height: 100vh;
     margin: 0;
+    overflow: hidden; 
+}
+
+.app-container {
+    // ESTA ES LA REGLA CLAVE PARA LAS 3 COLUMNAS HORIZONTALES
+    display: flex; 
+    width: 100%;
+    // Ancho total calculado con variables
+    max-width: $reco-column-width * 2 + $chat-width + ($base-margin * 2); 
+    height: $app-height;
+    background-color: $color-header; 
+    border-radius: $border-radius-main;
+    box-shadow: 0 0 30px rgba(0, 245, 212, 0.4); 
+    overflow: hidden;
+    padding: 0; 
 }
 
 // ----------------------------------------------------
-// Estructura Principal del Chat
+// COLUMNAS DE RECOMENDACIONES (Izquierda y Derecha)
 // ----------------------------------------------------
-
-.chat-screen {
-    width: 100%;
-    max-width: $chat-width; // Ancho ajustado aquí
-    height: $chat-height;
-    border-radius: $base-margin * 2;
-    box-shadow: 0 0 25px rgba(0, 245, 212, 0.3); 
+.reco-column {
+    width: $reco-column-width;
+    background-color: darken($color-header, 5%); 
+    padding: $base-padding;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    background-color: $color-header; 
+    color: $color-text-light;
+    overflow-y: auto; 
+    flex-shrink: 0;
+    
+    // Anidación para la división (líneas de separación)
+    &.reco-movies {
+        border-right: 1px solid rgba(0, 245, 212, 0.2); 
+    }
+    &.reco-music {
+        border-left: 1px solid rgba(0, 245, 212, 0.2); 
+    }
 
-    // Anidación de Selectores (Requisito B)
-    .chat-header {
-        background-color: $color-header;
-        color: $color-text-accent; 
-        padding: $base-padding;
+    .reco-title-section {
+        color: $color-text-accent;
+        font-size: 1.2em;
+        margin: $base-margin 0 $base-margin * 1.5;
         text-align: center;
-        flex-shrink: 0;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
 
-        h3 {
-            margin: 0;
-            text-transform: uppercase;
+    .recommendation-list {
+        display: flex;
+        flex-direction: column;
+        gap: $base-margin; 
+
+        .recommendation-card {
+            background-color: $color-card-bg; 
+            border-radius: $base-margin;
+            padding: $base-padding / 2;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease-in-out;
+            cursor: pointer;
+
+            &:hover { 
+                transform: translateY(-3px); 
+            }
+
+            img {
+                width: 60px;
+                height: 90px;
+                border-radius: 5px;
+                margin-right: $base-margin;
+                object-fit: cover; 
+            }
+
+            .card-info {
+                flex-grow: 1;
+                h3 {
+                    margin: 0;
+                    font-size: 1.1em;
+                    color: $color-text-accent; 
+                }
+                p {
+                    margin: 2px 0;
+                    font-size: 0.9em;
+                    color: $color-time;
+                }
+                span {
+                    font-size: 0.85em;
+                    color: $color-text-light;
+                }
+            }
         }
     }
 
-    // Área de mensajes con scroll
-    .chat-messages {
-        flex-grow: 1;
-        padding: $base-margin;
-        overflow-y: auto; 
-        display: flex;
-        flex-direction: column;
-        gap: 12px; 
-        background-color: $bg-color-main; 
-        
-        // Anidación para la barra de desplazamiento
-        &::-webkit-scrollbar {
-            width: 8px;
-        }
-        &::-webkit-scrollbar-thumb {
-            background-color: $color-outgoing;
-            border-radius: 4px;
-        }
+    .explore-more {
+        text-align: center;
+        margin-top: auto; 
+        padding-top: $base-margin;
+        font-size: 0.9em;
+        color: $color-time;
+    }
+     
+    // Scrollbar
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+    &::-webkit-scrollbar-thumb {
+        background-color: rgba($color-text-accent, 0.5); 
+        border-radius: 3px;
     }
 }
 
-// ----------------------------------------------------
-// Burbujas de Mensaje
-// ----------------------------------------------------
 
+// ----------------------------------------------------
+// COLUMNA CENTRAL: CHAT
+// ----------------------------------------------------
+.chat-screen {
+    width: $chat-width; 
+    height: 100%; 
+    border-radius: 0; 
+    background-color: $bg-color-main; 
+    box-shadow: none; 
+    padding: 0; 
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+}
+
+// Header
+.chat-screen > .chat-header {
+    background-color: $color-header;
+    color: $color-text-accent; 
+    padding: $base-padding;
+    text-align: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+
+    h3 {
+        margin: 0;
+        text-transform: uppercase;
+    }
+}
+
+// Área de mensajes
+.chat-screen > .chat-messages {
+    flex-grow: 1;
+    padding: $base-margin;
+    overflow-y: auto; 
+    display: flex;
+    flex-direction: column;
+    gap: 12px; 
+    background-color: $bg-color-main; 
+    
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+    &::-webkit-scrollbar-thumb {
+        background-color: $color-outgoing;
+        border-radius: 4px;
+    }
+}
+
+// Burbujas de Mensaje (con Interpolación)
 .message {
     max-width: 80%;
     padding: 10px 14px;
@@ -90,9 +200,8 @@ body {
     }
 }
 
-// **Interpolación Caso 1** (Requisito C: Selectores dinámicos)
 @each $type in incoming, outgoing {
-    .#{$type} {
+    .#{$type} { 
         background-color: if($type == incoming, $color-incoming, $color-outgoing);
         
         @if $type == incoming {
@@ -103,24 +212,20 @@ body {
             align-self: flex-end;
             border-top-right-radius: 5px;
             margin-left: auto;
-            color: $color-text; // Contraste oscuro en burbuja neón
+            color: $color-text; 
         }
     }
 }
 
 
-// ----------------------------------------------------
 // Área de Entrada
-// ----------------------------------------------------
-
 .chat-input-area {
     display: flex;
-    padding: $base-margin;
+    padding: $base-padding; 
     background-color: $color-header;
     flex-shrink: 0;
     box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.4);
 
-    // Anidación de Selectores (Requisito B)
     #texto-entrada {
         flex-grow: 1;
         padding: 12px;
@@ -134,18 +239,17 @@ body {
         background-color: #31374A;
         color: $color-text-light;
         
-        &::placeholder { // Anidación del pseudo-selector
+        &::placeholder { 
             color: $color-time;
         }
     }
 
-    // **Interpolación Caso 2** (Requisito C: Usando #{} para valores)
     button#peticion {
         $btn-size: 50px;
         background-color: $color-text-accent; 
         border: 2px solid $color-text-accent;
         width: $btn-size;
-        height: #{$btn-size}; // Uso de interpolación para el valor de la altura
+        height: #{$btn-size}; 
         border-radius: 50%;
         display: flex;
         justify-content: center;
@@ -153,7 +257,7 @@ body {
         cursor: pointer;
         transition: all 0.2s;
 
-        &:hover {
+        &:hover { 
             background-color: darken($color-text-accent, 10%); 
             box-shadow: 0 0 10px $color-text-accent;
         }

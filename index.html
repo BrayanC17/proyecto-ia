@@ -4,31 +4,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="sass/main.css"> 
-    <title>Asistente de Chat IA</title>
-</head>
+    <title>🎬 Asistente de Entretenimiento IA</title>
+
+    <style>
+        /* Aplicamos display: flex; al contenedor principal */
+        .app-container {
+            display: flex !important; 
+            /* Estos anchos corresponden a tus variables (250+600+250) */
+            max-width: 1120px !important; 
+            height: 90vh !important;
+            padding: 0 !important;
+        }
+
+        /* Damos un ancho fijo a las columnas laterales (Películas y Música) */
+        .reco-column {
+            width: 250px !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* Damos un ancho fijo al Chat (columna central) */
+        .chat-screen {
+            width: 600px !important;
+            padding: 0 !important;
+            flex-grow: 1 !important;
+        }
+    </style>
+    </head>
 <body>
 
-    <div class="chat-screen">
-        <header class="chat-header">
-            <h3>🤖 Asistente de recomendaciones</h3>
-        </header>
-
-        <div class="chat-messages" id="chat-messages">
-            <div class="message incoming">
-                <p>¡Hola! Soy tu asistente de recomendaciones musicales y de entretenimiento. ¿En qué te podría asesorar el día de hoy?</p>
-                <span class="time">10:30 PM</span>
+    <div class="app-container">
+        
+        <aside class="reco-column reco-movies">
+            <h3 class="reco-title-section">🍿 Películas Populares</h3>
+            <div class="recommendation-list">
+                
+                <div class="recommendation-card">
+                    <img src="https://via.placeholder.com/60x90/000000/FFFFFF?text=Peli1" alt="Portada de Película">
+                    <div class="card-info">
+                        <h3>Interestelar</h3>
+                        <p>Sci-Fi · Christopher Nolan</p>
+                        <span>⭐ 9.2</span>
+                    </div>
+                </div>
+                
+                <div class="recommendation-card">
+                    <img src="https://via.placeholder.com/60x90/000000/FFFFFF?text=Peli2" alt="Portada de Película">
+                    <div class="card-info">
+                        <h3>El Resplandor</h3>
+                        <p>Terror · Stanley Kubrick</p>
+                        <span>⭐ 9.5</span>
+                    </div>
+                </div>
+                
+                <div class="recommendation-card">
+                    <img src="https://via.placeholder.com/60x90/000000/FFFFFF?text=Peli3" alt="Portada de Película">
+                    <div class="card-info">
+                        <h3>Pulp Fiction</h3>
+                        <p>Crimen · Quentin Tarantino</p>
+                        <span>⭐ 9.8</span>
+                    </div>
+                </div>
             </div>
+            <p class="explore-more">Busca más en el chat...</p>
+        </aside>
+
+        <div class="chat-screen">
+            <header class="chat-header">
+                <h3>🎬 Asistente de Recomendaciones 🎶</h3>
+            </header>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="message incoming">
+                    <p>¡Hola! Soy tu asistente de entretenimiento. Dime qué género te gusta o qué buscas, y te recomendaré películas o música.</p>
+                    <span class="time">10:30 PM</span>
+                </div>
             </div>
 
-        <div class="chat-input-area">
-            <textarea id="texto-entrada" placeholder="Escribe tu mensaje..."></textarea>
-            <button id="peticion">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </button>
+            <div class="chat-input-area">
+                <textarea id="texto-entrada" placeholder="Busca películas, música o dime tu estado de ánimo..."></textarea>
+                <button id="peticion">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
         </div>
-    </div>
 
-    <script src="script.js"></script>
-
-</body>
-</html>
+        <aside class="reco-column reco-music">
+            <h3 class="reco-title-section">🎵 Música del Momento</h3>
+            <div class="recommendation-list">
+                
+                <div class="recommendation-card">
+                    <img src="https://via.placeholder.com/60x90/000000/FFFFFF?text=Musica1" alt="Portada de Música">
+                    <div class="card-info">
+                        <h3>Random Access Memories</h3>
+                        <p>Álbum · Electrónica</p>
+                        <span>⭐ 9.7</span>
+                    </div>
+                </div>
+                
+                <div class="recommendation-card">
+                    <img src="https://via.placeholder.com/60x90/000000/FFFFFF?text=Musica2" alt="Portada de Música">
+                    <div class="card-info">
