@@ -1,0 +1,18 @@
+// _variables.scss
+
+// Variables de Color (Cumple con el requisito de 5+ variables Sass)
+$bg-color-main: #1C1F2E;         // Fondo principal: Azul Medianoche
+$color-incoming: #31374A;        // Burbuja de mensajes entrantes (IA): Gris Oscuro
+$color-outgoing: #9B5DE5;        // Burbuja de mensajes salientes (Usuario): Púrpura Neón
+$color-header: #24293E;          // Color de la barra superior
+$color-text-light: #F8F8FF;      // Color principal del texto: Blanco/Off-White
+$color-text-accent: #00F5D4;     // Color de acento/Botón: Cian Neón
+$color-time: #A9A9A9;            // Color de la hora: Gris claro
+
+// Variables de Tamaño (Chat Ancho)
+$base-padding: 15px;
+$base-margin: 10px;
+$chat-width: 600px;              // ¡CHAT MÁS ANCHO!
+$chat-height: 90vh;
+$border-radius-bubble: 15px;      
+$border-radius-input: 25px;

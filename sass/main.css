@@ -1,0 +1,112 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #e5ddd5;
+  color: #1F2937;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.chat-screen {
+  width: 100%;
+  max-width: 450px;
+  height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #e5ddd5;
+}
+.chat-screen .chat-header {
+  background-color: #075e54;
+  color: white;
+  padding: 15px;
+  text-align: left;
+  flex-shrink: 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.chat-screen .chat-header h3 {
+  margin: 0;
+}
+.chat-screen .chat-messages {
+  flex-grow: 1;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message {
+  max-width: 80%;
+  padding: 8px 10px;
+  border-radius: 7px;
+  box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+  line-height: 1.4;
+  position: relative;
+}
+.message p {
+  margin: 0;
+  padding-right: 35px;
+  word-wrap: break-word;
+}
+.message .time {
+  position: absolute;
+  bottom: 2px;
+  right: 5px;
+  font-size: 10px;
+  color: #666;
+}
+
+.incoming {
+  background-color: #ffffff;
+  align-self: flex-start;
+  border-top-left-radius: 0;
+  margin-right: auto;
+}
+
+.outgoing {
+  background-color: #dcf8c6;
+  align-self: flex-end;
+  border-top-right-radius: 0;
+  margin-left: auto;
+}
+
+.chat-input-area {
+  display: flex;
+  padding: 10px;
+  background-color: #f0f0f0;
+  flex-shrink: 0;
+}
+.chat-input-area #texto-entrada {
+  flex-grow: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  margin-right: 10px;
+  resize: none;
+  max-height: 100px;
+  overflow-y: auto;
+  font-size: 16px;
+}
+.chat-input-area button#peticion {
+  background-color: #075e54;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.chat-input-area button#peticion:hover {
+  background-color: rgb(3.4653465347, 46.5346534653, 41.5841584158);
+}
+.chat-input-area button#peticion svg {
+  transform: translate(1px, -1px);
+}/*# sourceMappingURL=main.css.map */

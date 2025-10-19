@@ -1,0 +1,165 @@
+@import 'variables';
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: $bg-color-main;
+    color: $color-text-light;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+// ----------------------------------------------------
+// Estructura Principal del Chat
+// ----------------------------------------------------
+
+.chat-screen {
+    width: 100%;
+    max-width: $chat-width; // Ancho ajustado aquí
+    height: $chat-height;
+    border-radius: $base-margin * 2;
+    box-shadow: 0 0 25px rgba(0, 245, 212, 0.3); 
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: $color-header; 
+
+    // Anidación de Selectores (Requisito B)
+    .chat-header {
+        background-color: $color-header;
+        color: $color-text-accent; 
+        padding: $base-padding;
+        text-align: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+
+        h3 {
+            margin: 0;
+            text-transform: uppercase;
+        }
+    }
+
+    // Área de mensajes con scroll
+    .chat-messages {
+        flex-grow: 1;
+        padding: $base-margin;
+        overflow-y: auto; 
+        display: flex;
+        flex-direction: column;
+        gap: 12px; 
+        background-color: $bg-color-main; 
+        
+        // Anidación para la barra de desplazamiento
+        &::-webkit-scrollbar {
+            width: 8px;
+        }
+        &::-webkit-scrollbar-thumb {
+            background-color: $color-outgoing;
+            border-radius: 4px;
+        }
+    }
+}
+
+// ----------------------------------------------------
+// Burbujas de Mensaje
+// ----------------------------------------------------
+
+.message {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: $border-radius-bubble; 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    line-height: 1.5;
+    position: relative;
+    color: $color-text-light; 
+
+    p {
+        margin: 0;
+        padding-right: 40px; 
+        word-wrap: break-word;
+    }
+
+    .time {
+        position: absolute;
+        bottom: 5px;
+        right: 8px;
+        font-size: 10px;
+        color: $color-time;
+    }
+}
+
+// **Interpolación Caso 1** (Requisito C: Selectores dinámicos)
+@each $type in incoming, outgoing {
+    .#{$type} {
+        background-color: if($type == incoming, $color-incoming, $color-outgoing);
+        
+        @if $type == incoming {
+            align-self: flex-start;
+            border-top-left-radius: 5px; 
+            margin-right: auto;
+        } @else {
+            align-self: flex-end;
+            border-top-right-radius: 5px;
+            margin-left: auto;
+            color: $color-text; // Contraste oscuro en burbuja neón
+        }
+    }
+}
+
+
+// ----------------------------------------------------
+// Área de Entrada
+// ----------------------------------------------------
+
+.chat-input-area {
+    display: flex;
+    padding: $base-margin;
+    background-color: $color-header;
+    flex-shrink: 0;
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.4);
+
+    // Anidación de Selectores (Requisito B)
+    #texto-entrada {
+        flex-grow: 1;
+        padding: 12px;
+        border: none;
+        border-radius: $border-radius-input;
+        margin-right: 10px;
+        resize: none;
+        max-height: 100px;
+        overflow-y: auto;
+        font-size: 16px;
+        background-color: #31374A;
+        color: $color-text-light;
+        
+        &::placeholder { // Anidación del pseudo-selector
+            color: $color-time;
+        }
+    }
+
+    // **Interpolación Caso 2** (Requisito C: Usando #{} para valores)
+    button#peticion {
+        $btn-size: 50px;
+        background-color: $color-text-accent; 
+        border: 2px solid $color-text-accent;
+        width: $btn-size;
+        height: #{$btn-size}; // Uso de interpolación para el valor de la altura
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+            background-color: darken($color-text-accent, 10%); 
+            box-shadow: 0 0 10px $color-text-accent;
+        }
+        
+        svg {
+            transform: translate(1px, -1px); 
+        }
+    }
+}
