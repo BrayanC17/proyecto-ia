@@ -147,7 +147,7 @@ body {
   width: 8px;
 }
 .chat-screen > .chat-messages::-webkit-scrollbar-thumb {
-  background-color: #9B5DE5;
+  background-color: #f50909;
   border-radius: 4px;
 }
 
@@ -181,7 +181,7 @@ body {
 }
 
 .outgoing {
-  background-color: #9B5DE5;
+  background-color: #f50909;
   align-self: flex-end;
   border-top-right-radius: 5px;
   margin-left: auto;
