@@ -1,14 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // 1. Obtener referencias
     const chatMessages = document.getElementById('chat-messages');
     const entradaTexto = document.getElementById('texto-entrada');
-    const botonEnviar = document.getElementById('peticion'); // ID del botón de envío
+    const botonEnviar = document.getElementById('peticion');
 
-    // Función para desplazarse automáticamente al final del chat
+    // Muestra errores en la consola si los elementos no se encuentran
+    if (!chatMessages) console.error("Error JS: Contenedor de mensajes no encontrado (ID: chat-messages).");
+    if (!entradaTexto) console.error("Error JS: Área de texto no encontrada (ID: texto-entrada).");
+    if (!botonEnviar) console.error("Error JS: Botón de envío no encontrado (ID: peticion).");
+
+    // 2. Funciones de Utilidad
     const scrollToBottom = () => {
-        chatMessages.scrollTop = chatMessages.scrollHeight;
+        if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
     };
 
-    // Función para obtener la hora en formato HH:MM AM/PM
     const getTimestamp = () => {
         const now = new Date();
         const hours = String(now.getHours() % 12 || 12);
@@ -17,60 +22,103 @@ document.addEventListener('DOMContentLoaded', () => {
         return `${hours}:${minutes} ${ampm}`;
     };
 
-    // Función principal para añadir un nuevo mensaje
     const addMessage = (text, type) => {
+        console.log(`[DEBUG] Añadiendo mensaje: ${type}`); // Paso 1: Debugging
+        
         const messageDiv = document.createElement('div');
         messageDiv.className = `message ${type}`;
-
-        // Contenido de la burbuja: texto y hora
         messageDiv.innerHTML = `<p>${text}</p><span class="time">${getTimestamp()}</span>`;
-        chatMessages.appendChild(messageDiv);
         
-        scrollToBottom(); // Desplazarse al final después de añadir el mensaje
+        if (chatMessages) {
+            chatMessages.appendChild(messageDiv);
+            scrollToBottom();
+        }
     };
 
-    // Simulación de la respuesta de la IA
-    const simulateIAResponse = (userText) => {
-        // En un proyecto real, aquí harías una petición (fetch) a tu servidor Python
-        const iaResponse = `Procesando su solicitud sobre: "${userText.substring(0, 30)}...". Su respuesta está lista.`;
+    // 3. Lógica de Respuesta de Palabras Clave
+    const generateResponseByKeyword = (userText) => {
+        // ... (Tu lógica de palabras clave es la misma y funciona bien)
+        const lowerText = userText.toLowerCase();
 
-        // Simula el tiempo de procesamiento (e.g., 1 segundo)
-        setTimeout(() => {
-            addMessage(iaResponse, 'incoming'); // 'incoming' es el mensaje de la IA (izquierda)
-        }, 1000); 
+        if (lowerText.includes('terror') && lowerText.includes('pelicula')) {
+            return `¡Claro! Buscas emociones fuertes. Te sugiero estas 3 opciones de terror:
+            1. El Exorcista
+            2. Hereditary
+            3. A Quiet Place`;
+        } 
+        if (lowerText.includes('feliz') || lowerText.includes('animada') || lowerText.includes('comedia')) {
+            return `¡Excelente! Para un momento feliz, te recomiendo algo animado:
+            1. Soul (Pixar)
+            2. Inside Out
+            3. Mi Vecino Totoro`;
+        } 
+        if (lowerText.includes('musica') && lowerText.includes('pop')) {
+            return `Aquí tienes 3 álbumes populares de pop:
+            1. Taylor Swift - 1989
+            2. Dua Lipa - Future Nostalgia
+            3. Harry Styles - Fine Line`;
+        } 
+        if (lowerText.includes('gracias') || lowerText.includes('adiós')) {
+            return `¡Ha sido un placer ayudarte! Que tengas un gran día de entretenimiento.`;
+        }
+        
+        return `Disculpa, aún estoy aprendiendo sobre ese tema. ¿Podrías intentar con "pelicula de terror" o "musica pop"?`;
     };
 
-    // Manejador del evento de envío
+    // 4. Manejador de Envío Principal
     const handleSend = () => {
+        console.log("[DEBUG] Función handleSend ejecutada."); // Paso 2: Debugging
+
         const userText = entradaTexto.value.trim();
-        if (userText === '') return; 
+        if (userText === '') {
+            console.log("[DEBUG] Texto vacío. Deteniendo envío.");
+            return; 
+        }
 
-        // 1. Añadir el mensaje del usuario
-        addMessage(userText, 'outgoing'); // 'outgoing' es el mensaje del usuario (derecha)
+        // 1. Añadir el mensaje del usuario (OUTGOING)
+        addMessage(userText, 'outgoing');
 
-        // 2. Simular la respuesta de la IA
-        simulateIAResponse(userText);
+        // 2. Generar y programar la respuesta de la IA (INCOMING)
+        const iaResponse = generateResponseByKeyword(userText);
+        
+        setTimeout(() => {
+            addMessage(iaResponse, 'incoming');
+        }, 800);
         
         // 3. Limpiar y reajustar el área de texto
-        entradaTexto.value = '';
-        entradaTexto.style.height = '45px'; // Volver a la altura inicial
+        entradaTexto.value = ''; // ⭐️ LÍNEA CLAVE DE LIMPIEZA ⭐️
+        entradaTexto.style.height = '45px';
+        console.log("[DEBUG] Texto limpiado y respuesta de IA programada."); // Paso 3: Debugging
     };
 
-    // Eventos de envío (clic en botón y tecla Enter)
-    botonEnviar.addEventListener('click', handleSend);
-    entradaTexto.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault(); 
-            handleSend();
-        }
-    });
+    // 5. Asignación de Eventos
+    
+    // A. Evento de Clic en el Botón
+    if (botonEnviar) {
+        botonEnviar.addEventListener('click', (e) => {
+             e.preventDefault(); // Añadimos esto por si el botón estuviera implícitamente en un formulario.
+             handleSend();
+        });
+    }
+    
+    // B. Evento de Tecla Enter
+    if (entradaTexto) {
+        entradaTexto.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault(); // Evita el salto de línea
+                handleSend();
+            }
+        });
+    }
 
-    // Ajuste dinámico de altura del textarea
-    entradaTexto.addEventListener('input', () => {
-        entradaTexto.style.height = 'auto'; 
-        entradaTexto.style.height = Math.min(entradaTexto.scrollHeight, 100) + 'px'; // Límite de 100px
-    });
+    // 6. Ajuste dinámico de altura del textarea
+    if (entradaTexto) {
+        entradaTexto.addEventListener('input', () => {
+            entradaTexto.style.height = 'auto'; 
+            entradaTexto.style.height = Math.min(entradaTexto.scrollHeight, 100) + 'px';
+        });
+    }
 
-    // Asegurarse de que el mensaje inicial se vea al cargar
+    // 7. Configuración Inicial
     scrollToBottom();
 });

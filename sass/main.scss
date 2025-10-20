@@ -1,5 +1,7 @@
 // main.scss
 
+@use "sass:color"; // Requerido para color.adjust()
+@use "sass:math";  // Requerido para math.div()
 @import 'variables';
 
 // ----------------------------------------------------
@@ -37,7 +39,8 @@ body {
 // ----------------------------------------------------
 .reco-column {
     width: $reco-column-width;
-    background-color: darken($color-header, 5%); 
+    // CORREGIDO: Usamos color.adjust() en lugar de darken()
+    background-color: color.adjust($color-header, $lightness: -5%); 
     padding: $base-padding;
     display: flex;
     flex-direction: column;
@@ -68,24 +71,38 @@ body {
         .recommendation-card {
             background-color: $color-card-bg; 
             border-radius: $base-margin;
-            padding: $base-padding / 2;
+            // CORREGIDO: Usamos math.div() en lugar de / para la división
+            padding: math.div($base-padding, 2);
             display: flex;
             align-items: center;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s ease-in-out;
-            cursor: pointer;
+            cursor: pointer; // Cursor de mano en toda la tarjeta
 
             &:hover { 
                 transform: translateY(-3px); 
             }
 
+            /* --- ESTILOS AGREGADOS PARA ESTANDARIZACIÓN --- */
             img {
+                // Estandarización de tamaño fijo
                 width: 60px;
                 height: 90px;
                 border-radius: 5px;
                 margin-right: $base-margin;
+                // Asegura que la imagen siempre llene el espacio
                 object-fit: cover; 
             }
+
+            // Estilos para links de películas/música
+            a {
+                // Hace que el enlace se vea como texto normal
+                text-decoration: none; // Quita el subrayado
+                color: inherit; // Hereda el color del padre (card-info)
+                // Se eliminaron 'cursor: default' y 'pointer-events: none' para que el link FUNCIONE
+            }
+
+            /* ------------------------------------------- */
 
             .card-info {
                 flex-grow: 1;
@@ -114,7 +131,7 @@ body {
         font-size: 0.9em;
         color: $color-time;
     }
-     
+    
     // Scrollbar
     &::-webkit-scrollbar {
         width: 6px;
@@ -212,7 +229,8 @@ body {
             align-self: flex-end;
             border-top-right-radius: 5px;
             margin-left: auto;
-            color: $color-text; 
+            // CORREGIDO: Usamos la variable correcta ($color-text-light)
+            color: $color-text-light; 
         }
     }
 }
@@ -258,7 +276,8 @@ body {
         transition: all 0.2s;
 
         &:hover { 
-            background-color: darken($color-text-accent, 10%); 
+            // CORREGIDO: Usamos color.adjust() en lugar de darken()
+            background-color: color.adjust($color-text-accent, $lightness: -10%); 
             box-shadow: 0 0 10px $color-text-accent;
         }
         

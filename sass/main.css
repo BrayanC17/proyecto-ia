@@ -1,111 +1,234 @@
+@charset "UTF-8";
 body {
-  font-family: Arial, sans-serif;
-  background-color: #e5ddd5;
-  color: #1F2937;
+  font-family: "Arial", sans-serif;
+  background-color: #1C1F2E;
+  color: #F8F8FF;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   margin: 0;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  max-width: 1120px;
+  height: 90vh;
+  background-color: #24293E;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 245, 212, 0.4);
+  overflow: hidden;
+  padding: 0;
+}
+
+.reco-column {
+  width: 250px;
+  background-color: rgb(26.6326530612, 30.3316326531, 45.8673469388);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  color: #F8F8FF;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.reco-column.reco-movies {
+  border-right: 1px solid rgba(0, 245, 212, 0.2);
+}
+.reco-column.reco-music {
+  border-left: 1px solid rgba(0, 245, 212, 0.2);
+}
+.reco-column .reco-title-section {
+  color: #f50000;
+  font-size: 1.2em;
+  margin: 10px 0 15px;
+  text-align: center;
+}
+.reco-column .recommendation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.reco-column .recommendation-list .recommendation-card {
+  background-color: #2B3045;
+  border-radius: 10px;
+  padding: 7.5px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+  /* --- ESTILOS AGREGADOS PARA ESTANDARIZACIÓN --- */
+  /* ------------------------------------------- */
+}
+.reco-column .recommendation-list .recommendation-card:hover {
+  transform: translateY(-3px);
+}
+.reco-column .recommendation-list .recommendation-card img {
+  width: 60px;
+  height: 90px;
+  border-radius: 5px;
+  margin-right: 10px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.reco-column .recommendation-list .recommendation-card a {
+  text-decoration: none;
+  color: inherit;
+}
+.reco-column .recommendation-list .recommendation-card .card-info {
+  flex-grow: 1;
+}
+.reco-column .recommendation-list .recommendation-card .card-info h3 {
+  margin: 0;
+  font-size: 1.1em;
+  color: #f50000;
+}
+.reco-column .recommendation-list .recommendation-card .card-info p {
+  margin: 2px 0;
+  font-size: 0.9em;
+  color: #A9A9A9;
+}
+.reco-column .recommendation-list .recommendation-card .card-info span {
+  font-size: 0.85em;
+  color: #F8F8FF;
+}
+.reco-column .explore-more {
+  text-align: center;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 0.9em;
+  color: #A9A9A9;
+}
+.reco-column::-webkit-scrollbar {
+  width: 6px;
+}
+.reco-column::-webkit-scrollbar-thumb {
+  background-color: rgba(245, 0, 0, 0.5);
+  border-radius: 3px;
 }
 
 .chat-screen {
-  width: 100%;
-  max-width: 450px;
-  height: 90vh;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  width: 600px;
+  height: 100%;
+  border-radius: 0;
+  background-color: #1C1F2E;
+  box-shadow: none;
+  padding: 0;
+  flex-grow: 1;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  background-color: #e5ddd5;
 }
-.chat-screen .chat-header {
-  background-color: #075e54;
-  color: white;
+
+.chat-screen > .chat-header {
+  background-color: #24293E;
+  color: #f50000;
   padding: 15px;
-  text-align: left;
+  text-align: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
 }
-.chat-screen .chat-header h3 {
+.chat-screen > .chat-header h3 {
   margin: 0;
+  text-transform: uppercase;
 }
-.chat-screen .chat-messages {
+
+.chat-screen > .chat-messages {
   flex-grow: 1;
   padding: 10px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  background-color: #1C1F2E;
+}
+.chat-screen > .chat-messages::-webkit-scrollbar {
+  width: 8px;
+}
+.chat-screen > .chat-messages::-webkit-scrollbar-thumb {
+  background-color: #9B5DE5;
+  border-radius: 4px;
 }
 
 .message {
   max-width: 80%;
-  padding: 8px 10px;
-  border-radius: 7px;
-  box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);
-  line-height: 1.4;
+  padding: 10px 14px;
+  border-radius: 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  line-height: 1.5;
   position: relative;
+  color: #F8F8FF;
 }
 .message p {
   margin: 0;
-  padding-right: 35px;
+  padding-right: 40px;
   word-wrap: break-word;
 }
 .message .time {
   position: absolute;
-  bottom: 2px;
-  right: 5px;
+  bottom: 5px;
+  right: 8px;
   font-size: 10px;
-  color: #666;
+  color: #A9A9A9;
 }
 
 .incoming {
-  background-color: #ffffff;
+  background-color: #31374A;
   align-self: flex-start;
-  border-top-left-radius: 0;
+  border-top-left-radius: 5px;
   margin-right: auto;
 }
 
 .outgoing {
-  background-color: #dcf8c6;
+  background-color: #9B5DE5;
   align-self: flex-end;
-  border-top-right-radius: 0;
+  border-top-right-radius: 5px;
   margin-left: auto;
+  color: #F8F8FF;
 }
 
 .chat-input-area {
   display: flex;
-  padding: 10px;
-  background-color: #f0f0f0;
+  padding: 15px;
+  background-color: #24293E;
   flex-shrink: 0;
+  box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.4);
 }
 .chat-input-area #texto-entrada {
   flex-grow: 1;
-  padding: 10px;
+  padding: 12px;
   border: none;
-  border-radius: 20px;
+  border-radius: 25px;
   margin-right: 10px;
   resize: none;
   max-height: 100px;
   overflow-y: auto;
   font-size: 16px;
+  background-color: #31374A;
+  color: #F8F8FF;
+}
+.chat-input-area #texto-entrada::-moz-placeholder {
+  color: #A9A9A9;
+}
+.chat-input-area #texto-entrada::placeholder {
+  color: #A9A9A9;
 }
 .chat-input-area button#peticion {
-  background-color: #075e54;
-  border: none;
-  width: 45px;
-  height: 45px;
+  background-color: #f50000;
+  border: 2px solid #f50000;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: all 0.2s;
 }
 .chat-input-area button#peticion:hover {
-  background-color: rgb(3.4653465347, 46.5346534653, 41.5841584158);
+  background-color: #c20000;
+  box-shadow: 0 0 10px #f50000;
 }
 .chat-input-area button#peticion svg {
   transform: translate(1px, -1px);

@@ -7,29 +7,25 @@
     <title>🎬 Asistente de Entretenimiento IA</title>
 
     <style>
-        /* Aplicamos display: flex; al contenedor principal */
-        .app-container {
-            display: flex !important; 
-            /* Estos anchos corresponden a tus variables (250+600+250) */
-            max-width: 1120px !important; 
-            height: 90vh !important;
-            padding: 0 !important;
-        }
+    .app-container {
+        display: flex !important; 
+        max-width: 1120px !important; 
+        height: 90vh !important;
+        padding: 0 10px !important; 
+    }
+    .chat-screen {
+        width: 600px !important;
+        flex-grow: 1 !important;
+        margin: 0 20px !important; 
+        padding: 0 !important;
+    }
 
-        /* Damos un ancho fijo a las columnas laterales (Películas y Música) */
-        .reco-column {
-            width: 250px !important;
-            flex-shrink: 0 !important;
-        }
-
-        /* Damos un ancho fijo al Chat (columna central) */
-        .chat-screen {
-            width: 600px !important;
-            padding: 0 !important;
-            flex-grow: 1 !important;
-        }
+    .reco-column {
+        width: 250px !important;
+        flex-shrink: 0 !important;
+    }
     </style>
-    </head>
+</head>
 <body>
 
     <div class="app-container">
@@ -39,33 +35,58 @@
             <div class="recommendation-list">
                 
                 <div class="recommendation-card">
-                    <img src="https://via.placeholder.com/60x90/000000/FFFFFF?text=Peli1" alt="Portada de Película">
+                    <img src="img/caramelo.jpeg" alt="Portada de Película">
                     <div class="card-info">
-                        <h3>Interestelar</h3>
-                        <p>Sci-Fi · Christopher Nolan</p>
+                        <h3>Caramelo</h3>
+                        <a href="https://www.netflix.com/co/title/81702623"><p>Disponible en netflix </p></a>
                         <span>⭐ 9.2</span>
                     </div>
                 </div>
                 
                 <div class="recommendation-card">
-                    <img src="https://via.placeholder.com/60x90/000000/FFFFFF?text=Peli2" alt="Portada de Película">
+                    <img src="img/Destinofinal.jpeg" alt="Portada de Película">
                     <div class="card-info">
-                        <h3>El Resplandor</h3>
-                        <p>Terror · Stanley Kubrick</p>
+                        <h3>Destino final lazos de sangre</h3>
+                        <a href="https://www.primevideo.com/-/es/detail/Destino-final-lazos-de-sangre/0HQWQLL7HKLA4LEUNTS3ANVMP7"><p>Disponible en HBO MAX</p></a>
                         <span>⭐ 9.5</span>
                     </div>
                 </div>
                 
                 <div class="recommendation-card">
-                    <img src="https://via.placeholder.com/60x90/000000/FFFFFF?text=Peli3" alt="Portada de Película">
+                    <img src="img/culpas nuestra.jpeg" alt="Portada de Película">
                     <div class="card-info">
-                        <h3>Pulp Fiction</h3>
-                        <p>Crimen · Quentin Tarantino</p>
+                        <h3>Culpa nuestra</h3>
+                        <a href="https://www.primevideo.com/-/es/region/na/detail/0PCRKKG8397FYGEC8X1RH994X0/ref=atv_mv_hom_c_zbfcqv_brws_2_1?jic=8%7CEgRzdm9k"><p>Disponible en Amazon Prime Video</p></a>
                         <span>⭐ 9.8</span>
                     </div>
                 </div>
+
+                <div class="recommendation-card">
+                    <img src="img/guerraz.jpg" alt="Portada de Película">
+                    <div class="card-info">
+                        <h3>Guerra Mundial Z</h3>
+                        <a href="https://www.paramountplus.com/co/movies/video/Eq6qE_ZPV8KfyECNyQKs2b3_w3dU0K1O"><p>Disponible en Paramounth</p></a>
+                        <span>⭐ 9.2</span>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <img src="img/deadpool2.jpg" alt="Portada de Película">
+                    <div class="card-info">
+                        <h3>Deadpool</h3>
+                        <a href="https://www.disneyplus.com/es-co/browse/entity-bdcd5a83-ad6e-428f-8c34-63a9cf695048"><p>Disponible en Disney+</p></a>
+                        <span>⭐ 10.0</span>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <img src="img/coraline.jpeg" alt="Portada de Película">
+                    <div class="card-info">
+                        <h3>Coraline</h3>
+                        <a href="https://www.primevideo.com/dp/amzn1.dv.gti.372708e1-f35b-4d45-9e88-abd1d09eb510?autoplay=0&ref_=atv_cf_strg_wb"><p>Disponible en Amazon Prime Video</p></a>
+                        <span>⭐ 9.0</span>
+                    </div>
+                </div>
+
             </div>
-            <p class="explore-more">Busca más en el chat...</p>
         </aside>
 
         <div class="chat-screen">
@@ -93,14 +114,63 @@
             <div class="recommendation-list">
                 
                 <div class="recommendation-card">
-                    <img src="https://via.placeholder.com/60x90/000000/FFFFFF?text=Musica1" alt="Portada de Música">
+                    <img src="img/homerun.jpeg" alt="Portada de Música">
                     <div class="card-info">
-                        <h3>Random Access Memories</h3>
-                        <p>Álbum · Electrónica</p>
+                        <h3>Paulo Londra</h3>
+                        <a href="https://open.spotify.com/intl-es/track/7kh95COsNZjnTmc6aF76n7"><p>Álbum · Homerun</p></a>
                         <span>⭐ 9.7</span>
                     </div>
                 </div>
                 
                 <div class="recommendation-card">
-                    <img src="https://via.placeholder.com/60x90/000000/FFFFFF?text=Musica2" alt="Portada de Música">
+                    <img src="img/talentodebarrio.jpeg" alt="Portada de Música">
                     <div class="card-info">
+                        <h3>Daddy Yankee</h3>
+                        <a href="https://open.spotify.com/intl-es/album/6R0fIFcUqDgQMyYdRWZJje"><p>Álbum · Talento de barrio</p></a>
+                        <span>⭐ 10.0</span>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <img src="img/losdosplebes.jpeg" alt="Portada de Música">
+                    <div class="card-info">
+                        <h3>Tigres del norte</h3>
+                        <a href="https://open.spotify.com/intl-es/album/2cIEIezxCUx2ifez04CwCK"><p>Álbum · Los Dos Plebes</p></a>
+                        <span>⭐ 8.7</span>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <img src="img/starboy.jpeg" alt="Portada de Música">
+                    <div class="card-info">
+                        <h3>The Weeknd</h3>
+                        <a href="https://open.spotify.com/intl-es/album/2ODvWsOgouMbaA5xf0RkJe"><p>Álbum · Starboy</p></a>
+                        <span>⭐ 9.0</span>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <img src="img/chosen.jpg" alt="Portada de Música">
+                    <div class="card-info">
+                        <h3>Maneskin</h3>
+                        <a href="https://open.spotify.com/intl-es/album/2qJw6w5XwQO0PQlSWPu7Tw"><p>Álbum · Chosen</p></a>
+                        <span>⭐ 8.0</span>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <img src="img/terricolas.jpg" alt="Portada de Música">
+                    <div class="card-info">
+                        <h3>Terricolas</h3>
+                        <a href="https://open.spotify.com/intl-es/album/5YNFzMy6Y8GBjKli0KZbV7"><p>Álbum · Lloraras</p></a>
+                        <span>⭐ 9.3</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
