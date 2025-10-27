@@ -1,11 +1,9 @@
-// main.scss
-
 @use "sass:color"; // Requerido para color.adjust()
 @use "sass:math";  // Requerido para math.div()
 @import 'variables';
 
 // ----------------------------------------------------
-// BODY y Contenedor General de la Aplicación (3 Columnas HORIZONTALES)
+// BODY y Contenedor General de la Aplicación
 // ----------------------------------------------------
 
 body {
@@ -17,11 +15,11 @@ body {
     align-items: center;
     min-height: 100vh;
     margin: 0;
-    overflow: hidden; 
+    overflow-y: auto; /* PERMITE EL SCROLL EN LA PÁGINA COMPLETA */
 }
 
 .app-container {
-    // ESTA ES LA REGLA CLAVE PARA LAS 3 COLUMNAS HORIZONTALES
+    // ESTA ES LA REGLA CLAVE PARA LAS 3 COLUMNAS HORIZONTALES (Desktop: >= 992px / lg)
     display: flex; 
     width: 100%;
     // Ancho total calculado con variables
@@ -39,7 +37,6 @@ body {
 // ----------------------------------------------------
 .reco-column {
     width: $reco-column-width;
-    // CORREGIDO: Usamos color.adjust() en lugar de darken()
     background-color: color.adjust($color-header, $lightness: -5%); 
     padding: $base-padding;
     display: flex;
@@ -70,39 +67,30 @@ body {
 
         .recommendation-card {
             background-color: $color-card-bg; 
-            border-radius: $base-margin;
-            // CORREGIDO: Usamos math.div() en lugar de / para la división
             padding: math.div($base-padding, 2);
+            border-radius: $base-margin;
             display: flex;
             align-items: center;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s ease-in-out;
-            cursor: pointer; // Cursor de mano en toda la tarjeta
+            cursor: pointer; 
 
             &:hover { 
                 transform: translateY(-3px); 
             }
 
-            /* --- ESTILOS AGREGADOS PARA ESTANDARIZACIÓN --- */
             img {
-                // Estandarización de tamaño fijo
                 width: 60px;
                 height: 90px;
                 border-radius: 5px;
                 margin-right: $base-margin;
-                // Asegura que la imagen siempre llene el espacio
                 object-fit: cover; 
             }
 
-            // Estilos para links de películas/música
             a {
-                // Hace que el enlace se vea como texto normal
-                text-decoration: none; // Quita el subrayado
-                color: inherit; // Hereda el color del padre (card-info)
-                // Se eliminaron 'cursor: default' y 'pointer-events: none' para que el link FUNCIONE
+                text-decoration: none; 
+                color: inherit; 
             }
-
-            /* ------------------------------------------- */
 
             .card-info {
                 flex-grow: 1;
@@ -192,7 +180,7 @@ body {
     }
 }
 
-// Burbujas de Mensaje (con Interpolación)
+// Burbujas de Mensaje
 .message {
     max-width: 80%;
     padding: 10px 14px;
@@ -217,6 +205,7 @@ body {
     }
 }
 
+// Interpolación para mensajes entrantes/salientes
 @each $type in incoming, outgoing {
     .#{$type} { 
         background-color: if($type == incoming, $color-incoming, $color-outgoing);
@@ -229,7 +218,6 @@ body {
             align-self: flex-end;
             border-top-right-radius: 5px;
             margin-left: auto;
-            // CORREGIDO: Usamos la variable correcta ($color-text-light)
             color: $color-text-light; 
         }
     }
@@ -276,13 +264,119 @@ body {
         transition: all 0.2s;
 
         &:hover { 
-            // CORREGIDO: Usamos color.adjust() en lugar de darken()
             background-color: color.adjust($color-text-accent, $lightness: -10%); 
             box-shadow: 0 0 10px $color-text-accent;
         }
         
         svg {
             transform: translate(1px, -1px); 
+        }
+    }
+}
+
+
+// ====================================================
+// 📱 CONSULTAS MEDIA PARA RESPONSIVE DESIGN (BREAKPOINTS DE BOOTSTRAP)
+// ====================================================
+
+// ----------------------------------------------------
+// 1. Tabletas (Max-width: 991.98px / lg)
+// Ocultamos la columna de Música para enfocarnos en el Chat y Películas (md/lg)
+// ----------------------------------------------------
+@media (max-width: 991.98px) { // Coincide con el breakpoint 'lg'
+    
+    // Ocultar la columna de Música
+    .reco-music {
+        display: none !important;
+    }
+
+    .app-container {
+        // Altura completa del viewport, permitiendo el scroll si es necesario
+        height: 100vh;
+        max-width: 768px; // Ancho máximo de un tablet vertical (~md)
+        overflow-y: auto; 
+    }
+    
+    // Ajustar el ancho de la columna de Películas para ser más grande
+    .reco-movies {
+        width: 250px; /* Mantener un ancho fijo para reco */
+        border-right: none !important;
+    }
+    
+    .chat-screen {
+        width: auto !important; /* Permitir que el chat crezca para llenar el espacio restante */
+        height: 100%;
+    }
+}
+
+
+// ----------------------------------------------------
+// 2. Móviles (Max-width: 767.98px / sm)
+// Apilamiento total en una sola columna con scroll.
+// ----------------------------------------------------
+@media (max-width: 767.98px) { // Coincide con el breakpoint 'md' (tablets pequeñas/móvil)
+    
+    .app-container {
+        flex-direction: column; // Apilar elementos verticalmente
+        height: auto !important; // CRÍTICO: Permite que el contenedor crezca para todo el contenido
+        min-height: auto; // CRÍTICO: Elimina el forzado de altura mínima en móvil
+        max-width: 100%; 
+        border-radius: 0; 
+        overflow-y: visible; // Permite que el scroll se haga en el body
+    }
+
+    .chat-screen {
+        order: 2; // El chat va en el medio
+        width: 100% !important;
+        height: 50vh; /* Se reduce a 50vh para dejar más espacio visible a las reco */
+        overflow-y: auto; /* Permite scroll solo en el chat si es muy largo */
+    }
+    
+    /* HACEMOS VISIBLES AMBAS COLUMNAS DE RECOMENDACIÓN Y LAS REORGANIZAMOS */
+    .reco-music {
+        display: flex !important; // Hacemos visible la columna de música
+        order: 3; // La ponemos al final
+        border-left: none !important;
+        margin-top: $base-margin; /* Añadimos separación */
+    }
+
+    .reco-movies {
+        order: 1; // La ponemos primero
+        border-right: none !important;
+        margin-bottom: $base-margin; /* Añadimos separación */
+    }
+
+    .reco-column {
+        width: 100% !important; // Ocupar todo el ancho
+        flex-direction: column; 
+        height: auto;
+        overflow-y: visible;
+        
+        .recommendation-list {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: $base-margin * 2;
+        }
+        
+        .recommendation-card {
+            width: 45%; // Ocupa menos de la mitad para mostrar 2 por fila
+            flex-direction: column; // Título/info bajo la imagen
+            text-align: center;
+            
+            img {
+                width: 100%;
+                height: auto;
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+            .card-info {
+                width: 100%;
+            }
+            // Ocultamos la trama, ya que es un hover
+            .movie-plot {
+                 display: none; 
+            }
         }
     }
 }

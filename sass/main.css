@@ -8,7 +8,7 @@ body {
   align-items: center;
   min-height: 100vh;
   margin: 0;
-  overflow: hidden;
+  overflow-y: auto; /* PERMITE EL SCROLL EN LA PÁGINA COMPLETA */
 }
 
 .app-container {
@@ -52,15 +52,13 @@ body {
 }
 .reco-column .recommendation-list .recommendation-card {
   background-color: #2B3045;
-  border-radius: 10px;
   padding: 7.5px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   transition: transform 0.2s ease-in-out;
   cursor: pointer;
-  /* --- ESTILOS AGREGADOS PARA ESTANDARIZACIÓN --- */
-  /* ------------------------------------------- */
 }
 .reco-column .recommendation-list .recommendation-card:hover {
   transform: translateY(-3px);
@@ -232,4 +230,80 @@ body {
 }
 .chat-input-area button#peticion svg {
   transform: translate(1px, -1px);
+}
+
+@media (max-width: 991.98px) {
+  .reco-music {
+    display: none !important;
+  }
+  .app-container {
+    height: 100vh;
+    max-width: 768px;
+    overflow-y: auto;
+  }
+  .reco-movies {
+    width: 250px; /* Mantener un ancho fijo para reco */
+    border-right: none !important;
+  }
+  .chat-screen {
+    width: auto !important; /* Permitir que el chat crezca para llenar el espacio restante */
+    height: 100%;
+  }
+}
+@media (max-width: 767.98px) {
+  .app-container {
+    flex-direction: column;
+    height: auto !important;
+    min-height: auto;
+    max-width: 100%;
+    border-radius: 0;
+    overflow-y: visible;
+  }
+  .chat-screen {
+    order: 2;
+    width: 100% !important;
+    height: 50vh; /* Se reduce a 50vh para dejar más espacio visible a las reco */
+    overflow-y: auto; /* Permite scroll solo en el chat si es muy largo */
+  }
+  /* HACEMOS VISIBLES AMBAS COLUMNAS DE RECOMENDACIÓN Y LAS REORGANIZAMOS */
+  .reco-music {
+    display: flex !important;
+    order: 3;
+    border-left: none !important;
+    margin-top: 10px; /* Añadimos separación */
+  }
+  .reco-movies {
+    order: 1;
+    border-right: none !important;
+    margin-bottom: 10px; /* Añadimos separación */
+  }
+  .reco-column {
+    width: 100% !important;
+    flex-direction: column;
+    height: auto;
+    overflow-y: visible;
+  }
+  .reco-column .recommendation-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  .reco-column .recommendation-card {
+    width: 45%;
+    flex-direction: column;
+    text-align: center;
+  }
+  .reco-column .recommendation-card img {
+    width: 100%;
+    height: auto;
+    margin-right: 0;
+    margin-bottom: 5px;
+  }
+  .reco-column .recommendation-card .card-info {
+    width: 100%;
+  }
+  .reco-column .recommendation-card .movie-plot {
+    display: none;
+  }
 }/*# sourceMappingURL=main.css.map */
