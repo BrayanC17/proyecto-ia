@@ -8,7 +8,7 @@ body {
   align-items: center;
   min-height: 100vh;
   margin: 0;
-  overflow-y: auto; /* PERMITE EL SCROLL EN LA PÁGINA COMPLETA */
+  overflow-y: auto; 
 }
 
 .app-container {
@@ -242,11 +242,11 @@ body {
     overflow-y: auto;
   }
   .reco-movies {
-    width: 250px; /* Mantener un ancho fijo para reco */
+    width: 250px; 
     border-right: none !important;
   }
   .chat-screen {
-    width: auto !important; /* Permitir que el chat crezca para llenar el espacio restante */
+    width: auto !important;
     height: 100%;
   }
 }
@@ -262,20 +262,20 @@ body {
   .chat-screen {
     order: 2;
     width: 100% !important;
-    height: 50vh; /* Se reduce a 50vh para dejar más espacio visible a las reco */
-    overflow-y: auto; /* Permite scroll solo en el chat si es muy largo */
+    height: 50vh; 
+    overflow-y: auto; 
   }
-  /* HACEMOS VISIBLES AMBAS COLUMNAS DE RECOMENDACIÓN Y LAS REORGANIZAMOS */
+  
   .reco-music {
     display: flex !important;
     order: 3;
     border-left: none !important;
-    margin-top: 10px; /* Añadimos separación */
+    margin-top: 10px; 
   }
   .reco-movies {
     order: 1;
     border-right: none !important;
-    margin-bottom: 10px; /* Añadimos separación */
+    margin-bottom: 10px; 
   }
   .reco-column {
     width: 100% !important;

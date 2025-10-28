@@ -1,5 +1,5 @@
-@use "sass:color"; // Requerido para color.adjust()
-@use "sass:math";  // Requerido para math.div()
+@use "sass:color"; 
+@use "sass:math";  
 @import 'variables';
 
 // ----------------------------------------------------
@@ -15,14 +15,12 @@ body {
     align-items: center;
     min-height: 100vh;
     margin: 0;
-    overflow-y: auto; /* PERMITE EL SCROLL EN LA PÁGINA COMPLETA */
+    overflow-y: auto;
 }
 
 .app-container {
-    // ESTA ES LA REGLA CLAVE PARA LAS 3 COLUMNAS HORIZONTALES (Desktop: >= 992px / lg)
     display: flex; 
     width: 100%;
-    // Ancho total calculado con variables
     max-width: $reco-column-width * 2 + $chat-width + ($base-margin * 2); 
     height: $app-height;
     background-color: $color-header; 
@@ -45,7 +43,7 @@ body {
     overflow-y: auto; 
     flex-shrink: 0;
     
-    // Anidación para la división (líneas de separación)
+    
     &.reco-movies {
         border-right: 1px solid rgba(0, 245, 212, 0.2); 
     }
@@ -276,35 +274,33 @@ body {
 
 
 // ====================================================
-// 📱 CONSULTAS MEDIA PARA RESPONSIVE DESIGN (BREAKPOINTS DE BOOTSTRAP)
+//  DESIGN (BREAKPOINTS DE BOOTSTRAP)
 // ====================================================
 
 // ----------------------------------------------------
 // 1. Tabletas (Max-width: 991.98px / lg)
 // Ocultamos la columna de Música para enfocarnos en el Chat y Películas (md/lg)
 // ----------------------------------------------------
-@media (max-width: 991.98px) { // Coincide con el breakpoint 'lg'
+@media (max-width: 991.98px) {
     
-    // Ocultar la columna de Música
     .reco-music {
         display: none !important;
     }
 
     .app-container {
-        // Altura completa del viewport, permitiendo el scroll si es necesario
         height: 100vh;
-        max-width: 768px; // Ancho máximo de un tablet vertical (~md)
+        max-width: 768px; 
         overflow-y: auto; 
     }
     
-    // Ajustar el ancho de la columna de Películas para ser más grande
+    
     .reco-movies {
-        width: 250px; /* Mantener un ancho fijo para reco */
+        width: 250px; 
         border-right: none !important;
     }
     
     .chat-screen {
-        width: auto !important; /* Permitir que el chat crezca para llenar el espacio restante */
+        width: auto !important; 
         height: 100%;
     }
 }
@@ -314,40 +310,40 @@ body {
 // 2. Móviles (Max-width: 767.98px / sm)
 // Apilamiento total en una sola columna con scroll.
 // ----------------------------------------------------
-@media (max-width: 767.98px) { // Coincide con el breakpoint 'md' (tablets pequeñas/móvil)
+@media (max-width: 767.98px) { 
     
     .app-container {
-        flex-direction: column; // Apilar elementos verticalmente
-        height: auto !important; // CRÍTICO: Permite que el contenedor crezca para todo el contenido
-        min-height: auto; // CRÍTICO: Elimina el forzado de altura mínima en móvil
+        flex-direction: column; 
+        height: auto !important; 
+        min-height: auto; 
         max-width: 100%; 
         border-radius: 0; 
-        overflow-y: visible; // Permite que el scroll se haga en el body
+        overflow-y: visible; 
     }
 
     .chat-screen {
-        order: 2; // El chat va en el medio
+        order: 2; 
         width: 100% !important;
-        height: 50vh; /* Se reduce a 50vh para dejar más espacio visible a las reco */
-        overflow-y: auto; /* Permite scroll solo en el chat si es muy largo */
+        height: 50vh; 
+        overflow-y: auto; 
     }
     
-    /* HACEMOS VISIBLES AMBAS COLUMNAS DE RECOMENDACIÓN Y LAS REORGANIZAMOS */
+    /
     .reco-music {
-        display: flex !important; // Hacemos visible la columna de música
-        order: 3; // La ponemos al final
+        display: flex !important; 
+        order: 3; 
         border-left: none !important;
-        margin-top: $base-margin; /* Añadimos separación */
+        margin-top: $base-margin; 
     }
 
     .reco-movies {
-        order: 1; // La ponemos primero
+        order: 1; 
         border-right: none !important;
-        margin-bottom: $base-margin; /* Añadimos separación */
+        margin-bottom: $base-margin; 
     }
 
     .reco-column {
-        width: 100% !important; // Ocupar todo el ancho
+        width: 100% !important; 
         flex-direction: column; 
         height: auto;
         overflow-y: visible;
@@ -360,8 +356,8 @@ body {
         }
         
         .recommendation-card {
-            width: 45%; // Ocupa menos de la mitad para mostrar 2 por fila
-            flex-direction: column; // Título/info bajo la imagen
+            width: 45%; 
+            flex-direction: column; 
             text-align: center;
             
             img {
@@ -373,7 +369,7 @@ body {
             .card-info {
                 width: 100%;
             }
-            // Ocultamos la trama, ya que es un hover
+            
             .movie-plot {
                  display: none; 
             }

@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const entradaTexto = document.getElementById('texto-entrada');
     const botonEnviar = document.getElementById('peticion');
 
-    // Muestra errores en la consola si los elementos no se encuentran
+    
     if (!chatMessages) console.error("Error JS: Contenedor de mensajes no encontrado (ID: chat-messages).");
     if (!entradaTexto) console.error("Error JS: Área de texto no encontrado (ID: texto-entrada).");
     if (!botonEnviar) console.error("Error JS: Botón de envío no encontrado (ID: peticion).");
@@ -59,13 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const isMusica = lowerText.includes('musica') || lowerText.includes('género') || lowerText.includes('genero') || lowerText.includes('rola') || lowerText.includes('rola'); // Incluimos "rola" para que no se pierda la intención
         const isAlbum = lowerText.includes('album') || lowerText.includes('álbum') || lowerText.includes('albumes') || lowerText.includes('álbumes');
         
-        // **NUEVA LÓGICA:** Si dice canciones, temas o rolas, se activa la lista de canciones (default si no dice album).
+        // NUEVA LÓGICA: Si dice canciones, temas o rolas, se activa la lista de canciones (default si no dice album).
         const isCanciones = lowerText.includes('cancion') || lowerText.includes('canciones') || lowerText.includes('tema') || lowerText.includes('temas') || lowerText.includes('rola') || lowerText.includes('rolas');
 
 
-        // ----------------------------------------------------
-        // Lógica General
-        // ----------------------------------------------------
+       
         if (lowerText.includes('hola') || lowerText.includes('buenas')) {
             return `¡Hola! ¿Qué tal estás? ¿Sobre qué quieres que te recomiende hoy? ¿Películas o Música?`;
         }
@@ -74,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // ==========================================
         // MÚSICA - LÓGICA PRINCIPAL (CON PRIORIDAD A ÁLBUMES)
         // ==========================================
-        if (isMusica || isAlbum || isCanciones) { // Ahora verificamos si se pide música, álbum o canciones
+        if (isMusica || isAlbum || isCanciones) { 
             
             // --- CORRIDOS ---
             if (lowerText.includes('corrido') || lowerText.includes('corridos')) {
@@ -87,9 +85,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     4. Natanael Cano - Corridos Tumbados<br>
                     5. Peso Pluma - Génesis`;
                 }
-                // DEFAULT: Si no se detecta 'album', mostramos 20 canciones (cubre solo género, o género + canciones/temas/rolas).
+                
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Corridos (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Los Tigres del Norte - Jefe de Jefes<br>
                 2. Chalino Sánchez - Nieves de Enero<br>
                 3. El Komander - El Viejón<br>
@@ -100,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Ramón Ayala - Tragos Amargos<br>
                 9. Lalo Mora - El Rey de Mil Coronas<br>
                 10. El As de la Sierra - El Muchacho Alegre<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Peso Pluma - Ella Baila Sola<br>
                 12. Natanael Cano - Mi Nuevo Vicio<br>
                 13. Junior H - Lady Gaga<br>
@@ -123,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Conjunto Primavera - Necesito Decirte`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Música Norteña (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Los Tigres del Norte - La Puerta Negra<br>
                 2. Los Invasores de Nuevo León - Mi Casa Nueva<br>
                 3. Ramón Ayala y Sus Bravos del Norte - Un Rincón de mi Corazón<br>
@@ -134,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Los Cardenales de Nuevo León - Belleza de Cantina<br>
                 9. Los Mismos - Te Quiero Mucho<br>
                 10. Límite - Te Aprovechas<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Grupo Frontera - Unx100to<br>
                 12. Carín León - Primera Cita<br>
                 13. Christian Nodal - Ya No Somos Ni Seremos<br>
@@ -157,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Pedro Infante - 15 Inmortales de Pedro Infante`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Música Nacional Mexicana (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Vicente Fernández - Volver Volver<br>
                 2. Juan Gabriel - Abrázame Muy Fuerte<br>
                 3. José Alfredo Jiménez - El Rey<br>
@@ -168,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Lola Beltrán - Paloma Negra<br>
                 9. Miguel Aceves Mejía - La Malagueña<br>
                 10. Antonio Aguilar - Un Puño de Tierra<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Christian Nodal - De Los Besos Que Te Di<br>
                 12. Pepe Aguilar - Prometiste<br>
                 13. Angela Aguilar - La Llorona<br>
@@ -191,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Don Omar - King of Kings`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Reguetón (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Daddy Yankee - Gasolina<br>
                 2. Don Omar - Dale Don Dale<br>
                 3. Tego Calderón - Pa' Que Retozen<br>
@@ -202,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Luny Tunes & Noriega - Reggaetón Mix<br>
                 9. Alexis & Fido - Down<br>
                 10. Plan B - Si No Le Contesto<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Bad Bunny - Moscow Mule<br>
                 12. Karol G & Shakira - TQG<br>
                 13. Feid - Hey Mor<br>
@@ -225,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Marc Anthony - Contra La Corriente`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Salsa (Mezcla de Éxitos y Clásicos):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Frankie Ruiz - La Rueda<br>
                 2. Héctor Lavoe - Periódico de Ayer<br>
                 3. Willie Colón & Rubén Blades - Pedro Navaja<br>
@@ -236,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Richie Ray & Bobby Cruz - Agúzate<br>
                 9. Gilberto Santa Rosa - Conciencia<br>
                 10. Maelo Ruiz - Regálame Una Noche<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Marc Anthony - Pa'lla Voy<br>
                 12. Tito Nieves - Fabricando Fantasías<br>
                 13. Víctor Manuelle - Tengo Ganas<br>
@@ -259,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Silvestre Dangond - Cantinero`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Vallenato (Mezcla de Éxitos y Clásicos):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Diomedes Díaz - Tres Canciones<br>
                 2. Carlos Vives - La Gota Fría<br>
                 3. Los Hermanos Zuleta - Tardes de Verano<br>
@@ -270,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Poncho Zuleta - Mañanitas de Invierno<br>
                 9. Los Betos - La Reina de la Primavera<br>
                 10. Los Pechichones - Los Caminos de la Vida<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Silvestre Dangond - Cásate Conmigo<br>
                 12. Peter Manjarrés - Traga de Paseo<br>
                 13. Felipe Peláez - El Amor Más Grande<br>
@@ -293,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Leo Mattioli - Cuidado<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Cumbia Argentina (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Gilda - No Me Arrepiento de Este Amor<br>
                 2. Los Palmeras - El Bombón Asesino<br>
                 3. Damas Gratis - No Te Creas Tan Importante<br>
@@ -304,7 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Amar Azul - El Polvito del Amor<br>
                 9. Sombras - La Ventanita<br>
                 10. Walter Olmos - Amor De Adolescentes<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. L-Gante - Cumbia 420 Pa' Los Negros<br>
                 12. Ke Personajes - Un Finde (ft. Big One)<br>
                 13. La K'onga - Te Mentiría<br>
@@ -327,7 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. San Miguelito - Las Canciones de la Tierra<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Carranga Colombiana (Mezcla de Éxitos y Clásicos):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Jorge Velosa - La Cucharita<br>
                 2. Jorge Velosa - El Baile del Corraleja<br>
                 3. Los Carrangueros - Las Diez Carrangueras<br>
@@ -338,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Los Pamperos - El Indio Sinuano<br>
                 9. San Miguelito - La Música Carranguera<br>
                 10. Los Del Campo - La Rosa de los Vientos<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Los Rolling Ruanas - El Diablo en el Botellón<br>
                 12. Doctor Krápula - El Mico<br>
                 13. Morat - Por Lo Que Reste De Vida (Versión Carranga)<br>
@@ -361,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Maná - Dónde Jugarán los Niños?`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Rock en Español (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Soda Stereo - De Música Ligera<br>
                 2. Héroes del Silencio - Entre Dos Tierras<br>
                 3. Caifanes - La Célula Que Explota<br>
@@ -372,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Fito Páez - Mariposa Tecknicolor<br>
                 9. Café Tacvba - Eres<br>
                 10. Enanitos Verdes - Lamento Boliviano<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Zoé - Azul<br>
                 12. Babasónicos - Bye Bye<br>
                 13. Mon Laferte - Tu Falta De Querer<br>
@@ -395,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Nirvana - Nevermind<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Rock en Inglés (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Queen - Bohemian Rhapsody<br>
                 2. Led Zeppelin - Stairway to Heaven<br>
                 3. Pink Floyd - Comfortably Numb<br>
@@ -406,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. AC/DC - Back in Black<br>
                 9. Guns N' Roses - Sweet Child O' Mine<br>
                 10. Red Hot Chili Peppers - Under the Bridge<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Arctic Monkeys - Do I Wanna Know?<br>
                 12. Foo Fighters - Shame Shame<br>
                 13. Imagine Dragons - Radioactive<br>
@@ -429,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Bizarrap - Bzrp Music Sessions, Vol. 50+<br>`;
                 }
                  return `¡Claro! Aquí tienes 20 canciones esenciales de Trap Latino (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Bad Bunny - Soy Peor<br>
                 2. Anuel AA - China<br>
                 3. Ozuna - Te Vas<br>
@@ -440,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Arcángel - La Ocasión<br>
                 9. Eladio Carrión - Kemba Walker<br>
                 10. J Balvin - Ginza (Trap Version)<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Bizarrap & Peso Pluma - Bzrp Music Sessions, Vol. 55<br>
                 12. Karol G - Gato Malo<br>
                 13. Tiago PZK - Piel<br>
@@ -463,7 +461,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Beenie Man - Art and Life<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Dancehall (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Sean Paul - Get Busy<br>
                 2. Vybz Kartel - Clarks<br>
                 3. Shabba Ranks - Ting-A-Ling<br>
@@ -474,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Mavado - Delilah<br>
                 9. Elephant Man - Pon de River, Pon de Bank<br>
                 10. Chaka Demus & Pliers - Murder She Wrote<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Shenseea - Lick<br>
                 12. Koffee - Toast<br>
                 13. Popcaan - Silence<br>
@@ -497,7 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Eydie Gormé & Los Panchos - Canta en Español<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Bolero (Mezcla de Éxitos y Clásicos):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Los Panchos - Contigo Aprendí<br>
                 2. Armando Manzanero - Somos Novios<br>
                 3. José José - El Triste<br>
@@ -531,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Vicente Fernández - Para Siempre<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Música Popular (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Darío Gómez - Nadie Es Eterno<br>
                 2. Luis Alberto Posada - El Caballo y la Paloma<br>
                 3. El Charrito Negro - Con la Tierra Encima<br>
@@ -542,7 +540,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Pastor López - El Ausente<br>
                 9. Rodolfo Aicardi - Cariñito<br>
                 10. Galy Galiano - La Cita<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Jessi Uribe - Dulce Pecado<br>
                 12. Paola Jara - Mala Mujer<br>
                 13. Yeison Jiménez - Aventurero<br>
@@ -565,7 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Eddy Herrera - Éxitos<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Merengue (Mezcla de Éxitos y Clásicos):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Juan Luis Guerra - La Bilirrubina<br>
                 2. Wilfrido Vargas - El Africano<br>
                 3. Fernando Villalona - Tabaco y Ron<br>
@@ -576,7 +574,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Rubby Pérez - Cuando El Amor Se Va<br>
                 9. Jossie Esteban y la Patrulla 15 - El Baile del Perrito<br>
                 10. Milly Quezada - Solo Contigo<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Juan Luis Guerra - Kitipun<br>
                 12. Prince Royce - Darte un Beso (Merengue)<br>
                 13. Hector Acosta "El Torito" - Me Llamada Mi Ex<br>
@@ -599,7 +597,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Elton John - Goodbye Yellow Brick Road<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Baladas Americanas (Mezcla de Éxitos y Clásicos):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Whitney Houston - I Will Always Love You<br>
                 2. Lionel Richie - Hello<br>
                 3. Celine Dion - My Heart Will Go On<br>
@@ -610,7 +608,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Bryan Adams - Everything I Do (I Do It For You)<br>
                 9. Foreigner - I Want to Know What Love Is<br>
                 10. Aerosmith - I Don't Want to Miss a Thing<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Ed Sheeran - Perfect<br>
                 12. Adele - Someone Like You<br>
                 13. Lewis Capaldi - Someone You Loved<br>
@@ -633,7 +631,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Akapellah - Como Antes<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Rap Latino (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Vico C - La Recta Final<br>
                 2. Control Machete - Comprendes Mendes<br>
                 3. Calle 13 - Atrévete-te-te<br>
@@ -644,7 +642,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. La Mala Rodríguez - Lujo Ibérico<br>
                 9. Akapellah - Como Antes<br>
                 10. Lápiz Conciente - Yo No Te Quiero Perder<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Trueno - Argentina<br>
                 12. Bizarrap ft. Quevedo - Bzrp Music Sessions, Vol. 52<br>
                 13. Duki - Goteo<br>
@@ -667,7 +665,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Nas - Illmatic<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Rap en Inglés (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. The Notorious B.I.G. - Juicy<br>
                 2. Dr. Dre ft. Snoop Dogg - Nuthin' but a 'G' Thang<br>
                 3. Wu-Tang Clan - C.R.E.A.M.<br>
@@ -678,7 +676,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. A Tribe Called Quest - Can I Kick It?<br>
                 9. Missy Elliott - Get Ur Freak On<br>
                 10. Snoop Dogg - Gin and Juice<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Kendrick Lamar - HUMBLE.<br>
                 12. Travis Scott - SICKO MODE<br>
                 13. Drake - God's Plan<br>
@@ -701,7 +699,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Public Enemy - It Takes a Nation of Millions to Hold Us Back<br>`;
                 }
                 return `¡Claro! Aquí tienes 20 canciones esenciales de Hip Hop (Mezcla de Éxitos y Clásicos):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Public Enemy - Fight The Power<br>
                 2. Grandmaster Flash - The Message<br>
                 3. Sugarhill Gang - Rapper's Delight<br>
@@ -712,7 +710,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Gang Starr - Mass Appeal<br>
                 9. Mos Def - Ms. Fat Booty<br>
                 10. De La Soul - Me Myself and I<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Childish Gambino - This Is America<br>
                 12. Lizzo - Good As Hell<br>
                 13. Doja Cat - Kiss Me More<br>
@@ -735,7 +733,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     5. Beyoncé - Renaissance<br>`;
                 }
                  return `¡Claro! Aquí tienes 20 canciones esenciales de Pop Global (Mezcla de Éxitos y Recientes):<br>
-                --- **CLÁSICOS / ÉXITOS** ---<br>
+                --- CLÁSICOS / ÉXITOS ---<br>
                 1. Michael Jackson - Billie Jean<br>
                 2. Madonna - Like a Virgin<br>
                 3. Britney Spears - ...Baby One More Time<br>
@@ -746,7 +744,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 8. Cher - Believe<br>
                 9. Spice Girls - Wannabe<br>
                 10. Backstreet Boys - I Want It That Way<br>
-                --- **RECIENTES / POPULARES** ---<br>
+                --- RECIENTES / POPULARES ---<br>
                 11. Taylor Swift - Cruel Summer<br>
                 12. Dua Lipa - Levitating<br>
                 13. Harry Styles - Watermelon Sugar<br>
@@ -760,15 +758,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             
             // Respuesta por defecto si el usuario solo dice "música" o "canciones" sin género
-             return `¡Me encanta la música! ¿Qué género te apetece hoy? Intenta con **"Corridos"**, **"Reguetón"**, **"Salsa"**, o **"Rock en español"**.<br>
-             Si quieres álbumes, añade la palabra **"álbumes"** (Ej: "álbumes de Corridos").`;
+             return `¡Me encanta la música! ¿Qué género te apetece hoy? Intenta con "Corridos", "Reguetón", "Salsa", o "Rock en español".<br>
+             Si quieres álbumes, añade la palabra"álbumes" (Ej: "álbumes de Corridos").`;
         }
 
         // ==========================================
         // 1. TERROR / MIEDO (Lógica de Películas existente)
         // ==========================================
 
-        // 1.1. TERROR - SAGAS (Prioridad alta)
+        // 1.1. TERROR - SAGAS 
         if (isTerror && isSagas) {
             return `¡Grandes Franquicias del Miedo! Aquí tienes 5 sagas:<br>
             1. Expediente Warren (The Conjuring)<br>
@@ -778,7 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
             5. Viernes 13 (Friday the 13th)`;
         } 
 
-        // 1.2. TERROR - CLÁSICA/VIEJA (Prioridad alta)
+        // 1.2. TERROR - CLÁSICA/VIEJA 
         else if (isTerror && isClasica) {
             return `¡Claro! Aquí tienes 10 películas de terror clásicas que te darán escalofríos:<br>
             1. El Exorcista<br>
@@ -793,7 +791,7 @@ document.addEventListener('DOMContentLoaded', () => {
             10. La Masacre de Texas (1974)`;
         } 
 
-        // 1.3. TERROR - RESPUESTA PRINCIPAL (Activa si pide solo "terror" o "terror reciente")
+        // 1.3. TERROR - RESPUESTA PRINCIPAL 
         else if (isTerror) {
             return `¡Claro! Buscas emociones fuertes. Aquí tienes 10 opciones Recientes:<br>
             1. El Conjuro Ultimos ritos<br>
@@ -814,7 +812,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 2. COMEDIA / DIVERTIDA
         // ==========================================
         
-        // 2.1. COMEDIA - CLÁSICA/VIEJA (Prioridad alta)
+        // 2.1. COMEDIA - CLÁSICA/VIEJA 
         if (isComedia && isClasica) {
             return `¡Excelente! Volvamos a 10 clásicos de la risa:<br>
             1. ¿Y dónde está el piloto? (Airplane!)<br>
@@ -829,7 +827,7 @@ document.addEventListener('DOMContentLoaded', () => {
             10. Mary Poppins`;
         }
         
-        // 2.2. COMEDIA - RESPUESTA PRINCIPAL (Activa si pide solo "comedia" o "comedia reciente")
+        // 2.2. COMEDIA - RESPUESTA PRINCIPAL 
         else if (isComedia) {
             return `¡Genial! Para un momento de risas, aquí tienes 10 comedias Recientes:<br>
             1. Barbie (2023)<br>
@@ -850,7 +848,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 3. ACCIÓN / AVENTURA
         // ==========================================
 
-        // 3.1. ACCIÓN - SAGAS (Prioridad alta)
+        // 3.1. ACCIÓN - SAGAS 
         if (isAccion && isSagas) {
             return `¡Sagas que te garantizan explosiones! Aquí tienes 5 franquicias de acción:<br>
             1. Misión Imposible<br>
@@ -860,7 +858,7 @@ document.addEventListener('DOMContentLoaded', () => {
             5. Bourne`;
         }
         
-        // 3.2. ACCIÓN - CLÁSICA/VIEJA (Prioridad alta)
+        // 3.2. ACCIÓN - CLÁSICA/VIEJA
         else if (isAccion && isClasica) {
             return `¡Viajemos a 10 clásicos de acción de culto!<br>
             1. Duro de Matar (Die Hard)<br>
@@ -875,7 +873,7 @@ document.addEventListener('DOMContentLoaded', () => {
             10. Desafío Total (Total Recall - 1990)`;
         }
         
-        // 3.3. ACCIÓN - RESPUESTA PRINCIPAL (Activa si pide solo "accion" o "accion reciente")
+        // 3.3. ACCIÓN - RESPUESTA PRINCIPAL
         else if (isAccion) {
             return `¡Adrenalina pura! Échale un ojo a estas 10 películas de acción Recientes:<br>
             1. Misión Imposible: Sentencia Mortal (Parte 1)<br>
@@ -896,7 +894,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 4. CIENCIA FICCIÓN (Sci-Fi)
         // ==========================================
 
-        // 4.1. SCI-FI - SAGAS (Prioridad alta)
+        // 4.1. SCI-FI - SAGAS 
         if (isSciFi && isSagas) {
             return `¡Franquicias que expanden el universo! Aquí tienes 5 sagas de Ciencia Ficción:<br>
             1. Star Wars<br>
@@ -906,7 +904,7 @@ document.addEventListener('DOMContentLoaded', () => {
             5. Matrix`;
         }
         
-        // 4.2. SCI-FI - CLÁSICA/VIEJA (Prioridad alta)
+        // 4.2. SCI-FI - CLÁSICA/VIEJA 
         else if (isSciFi && isClasica) {
             return `Los 10 pilares de la Ciencia Ficción clásica:<br>
             1. 2001: Una Odisea del Espacio<br>
@@ -921,7 +919,7 @@ document.addEventListener('DOMContentLoaded', () => {
             10. El Planeta de los Simios (1968)`;
         }
         
-        // 4.3. SCI-FI - RESPUESTA PRINCIPAL (Activa si pide solo "sci-fi" o "sci-fi reciente")
+        // 4.3. SCI-FI - RESPUESTA PRINCIPAL
         else if (isSciFi) {
             return `¡El futuro te llama! 10 Recomendaciones Sci-Fi Recientes:<br>
             1. Blade Runner 2049<br>
@@ -942,7 +940,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 5. DRAMA / EMOCIONAL
         // ==========================================
 
-        // 5.1. DRAMA - SAGAS (Prioridad alta)
+        // 5.1. DRAMA - SAGAS 
         if (isDrama && isSagas) {
             return `Aunque el drama no se presta a sagas largas, aquí hay 5 series de películas con gran peso dramático:<br>
             1. El Padrino (The Godfather)<br>
@@ -952,7 +950,7 @@ document.addEventListener('DOMContentLoaded', () => {
             5. La Trilogía de la Venganza (Park Chan-wook)`;
         }
 
-        // 5.2. DRAMA - CLÁSICA/VIEJA (Prioridad alta)
+        // 5.2. DRAMA - CLÁSICA/VIEJA 
         else if (isDrama && isClasica) {
             return `10 Dramas que dejaron huella en la historia del cine:<br>
             1. Cadena Perpetua (Shawshank Redemption)<br>
@@ -967,7 +965,7 @@ document.addEventListener('DOMContentLoaded', () => {
             10. Doce Hombres en Pugna`;
         }
         
-        // 5.3. DRAMA - RESPUESTA PRINCIPAL (Activa si pide solo "drama" o "drama reciente")
+        // 5.3. DRAMA - RESPUESTA PRINCIPAL 
         else if (isDrama) {
             return `Para una buena reflexión, aquí tienes 10 dramas Recientes aclamados:<br>
             1. Oppenheimer<br>
@@ -988,7 +986,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 6. ANIMACIÓN / INFANTIL
         // ==========================================
 
-        // 6.1. ANIMACIÓN - SAGAS (Prioridad alta)
+        // 6.1. ANIMACIÓN - SAGAS 
         if (isAnimacion && isSagas) {
             return `¡Sagas animadas para toda la familia! Aquí tienes 5 franquicias:<br>
             1. Toy Story<br>
@@ -998,7 +996,7 @@ document.addEventListener('DOMContentLoaded', () => {
             5. Mi Villano Favorito (Despicable Me)`;
         }
 
-        // 6.2. ANIMACIÓN - CLÁSICA/VIEJA (Prioridad alta)
+        // 6.2. ANIMACIÓN - CLÁSICA/VIEJA
         else if (isAnimacion && isClasica) {
             return `10 Joyas de la animación clásica:<br>
             1. Toy Story<br>
@@ -1013,7 +1011,7 @@ document.addEventListener('DOMContentLoaded', () => {
             10. Peter Pan (1953)`;
         }
         
-        // 6.3. ANIMACIÓN - RESPUESTA PRINCIPAL (Activa si pide solo "animacion" o "animacion reciente")
+        // 6.3. ANIMACIÓN - RESPUESTA PRINCIPAL
         else if (isAnimacion) {
             return `¡Perfecto para la familia! 10 Películas de animación Recientes:<br>
             1. Intensamente 2 (Inside Out 2)<br>
@@ -1034,7 +1032,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 7. MISTERIO / THRILLER
         // ==========================================
 
-        // 7.1. MISTERIO/THRILLER - CLÁSICA/VIEJA (Prioridad alta)
+        // 7.1. MISTERIO/THRILLER - CLÁSICA/VIEJA
         if (isMisterio && isClasica) {
             return `10 Clásicos del misterio y el suspenso:<br>
             1. Vértigo (Hitchcock)<br>
@@ -1049,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', () => {
             10. El Tercer Hombre`;
         }
         
-        // 7.2. MISTERIO/THRILLER - RESPUESTA PRINCIPAL (Activa si pide solo "misterio" o "misterio reciente")
+        // 7.2. MISTERIO/THRILLER - RESPUESTA PRINCIPAL 
         else if (isMisterio) {
             return `Para un buen enigma, aquí tienes 10 thrillers/misterio Recientes:<br>
             1. Knives Out (Entre Navajas y Secretos)<br>
@@ -1079,7 +1077,6 @@ document.addEventListener('DOMContentLoaded', () => {
         - Películas: "acción reciente" o "terror sagas".
         - Música: **"Corridos"**, **"Reguetón"**, **"Rock en español"**, o **"Pop"**.`;
     };
-    // FIN: Lógica de Respuesta de Palabras Clave
 
 
     // 4. Manejador de Envío Principal
@@ -1103,14 +1100,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 800);
         
         // 3. Limpiar y reajustar el área de texto
-        entradaTexto.value = ''; // ⭐️ LÍNEA CLAVE DE LIMPIEZA ⭐️
+        entradaTexto.value = '';
         entradaTexto.style.height = '45px';
         console.log("[DEBUG] Texto limpiado y respuesta de IA programada."); 
     };
 
     // 5. Asignación de Eventos
     
-    // A. Evento de Clic en el Botón
     if (botonEnviar) {
         botonEnviar.addEventListener('click', (e) => {
              e.preventDefault(); 
@@ -1122,7 +1118,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (entradaTexto) {
         entradaTexto.addEventListener('keypress', (e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault(); // Evita el salto de línea
+                e.preventDefault();
                 handleSend();
             }
         });
